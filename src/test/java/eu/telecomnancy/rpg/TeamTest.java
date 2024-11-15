@@ -2,16 +2,20 @@ package eu.telecomnancy.rpg;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.util.ArrayList;
+import java.util.Collection;
+
 import org.junit.jupiter.api.Test;
 
 class TeamTest {
 
     @Test
     void testCreateTeam() {
+        Collection<GameCharacter> listeVide = new ArrayList<GameCharacter>();
         Team team = new Team("test");
         assertEquals(0, team.size());
-        
-
+        assertEquals("test", team.getName());
+        assertEquals(listeVide, team.getPlayers());
     }
 
     @Test void AddCharacterToTeam() {
@@ -19,6 +23,34 @@ class TeamTest {
         Wizard character = new Wizard("test");
         team.addPlayer(character);
         assertEquals(1, team.size());
+    }
+
+    @Test void removeCharacterFromTeam() {
+        Team team = new Team("test");
+        Wizard character = new Wizard("harry");
+        team.addPlayer(character);
+        team.removePlayer("harry");
+        assertEquals(0, team.size());
+    }
+
+    @Test void getCharacterFromTeam() {
+        Team team = new Team("test");
+        Wizard character = new Wizard("harry");
+        team.addPlayer(character);
+        assertEquals(character, team.getPlayer("harry"));
+        team.removePlayer("harry");
+        assertEquals(null, team.getPlayer("harry"));
+    }
+
+    @Test void containsCharacterFromTeam() {
+        Team team = new Team("test");
+        Wizard character = new Wizard("harry");
+        team.addPlayer(character);
+        assertEquals(true, team.containsPlayer("harry"));
+        assertEquals(true, team.containsPlayer(character));
+        team.removePlayer("harry");
+        assertEquals(false, team.containsPlayer("harry"));
+        assertEquals(false, team.containsPlayer(character));
     }
 
 }

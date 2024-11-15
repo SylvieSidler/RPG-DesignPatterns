@@ -1,11 +1,10 @@
-@startuml
+@startuml Diagramme de classe
 
 abstract class GameCharacter {
     String name
     int health
     int experiencepoints
     int level
-
 }
 
 class Warrior extends GameCharacter {
