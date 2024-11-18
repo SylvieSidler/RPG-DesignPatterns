@@ -23,6 +23,20 @@ class Team {
     String name
 }
 
+class GameConfiguration {
+    int difficulty
+    int maxTeam
+}
+
+interface CharacterCreator {
+    String name
+}
+
+class HealerCreator implements CharacterCreator {}
+class WizardCreator implements CharacterCreator {}
+class WarriorCreator implements CharacterCreator {}
+
+
 Team "1" *-- "1..*" GameCharacter
 
 @enduml
