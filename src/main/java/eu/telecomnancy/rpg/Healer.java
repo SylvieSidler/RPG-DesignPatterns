@@ -19,4 +19,12 @@ public class Healer extends GameCharacter {
         this.wisdom = wisdom;
     }
 
+    public Healer clone() {
+        HealerCreator healCreator = new HealerCreator() ;
+        Healer Heal = healCreator.createCharacter(getName());
+        Heal.setHealth(this.getHealth());
+        Heal.setExperiencePoints(this.getExperiencePoints());
+        Heal.setLevel(this.getLevel());
+        return Heal ;
+    }
 }

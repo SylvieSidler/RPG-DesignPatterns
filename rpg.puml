@@ -1,40 +1,91 @@
 @startuml Diagramme de classe
 
-abstract class GameCharacter {
-    String name
-    int health
-    int experiencepoints
-    int level
+interface Prototype {
+    + Prototype clone()
+}
+
+abstract class GameCharacter implements Prototype {
+    - String name
+    - int health
+    - int experiencepoints
+    - int level
+
+    * GameCharacter(String name)
+    + String getName()
+    + int getHealth()
+    + void setHealth(int health)
+    + int getExperiencePoints()
+    + void setExperiencePoints(int xp)
+    + int getLevel()
+    + void setLevel(int level)
+    + String toString()
+    + GameCharacter clone()
 }
 
 class Warrior extends GameCharacter {
-    int strength
+    - int strength
+    * Warrior(String name)
+    + int getStrength()
+    + void setStrength(int strength)
+    + Warrior clone()
 }
 
 class Wizard extends GameCharacter {
-    int intelligence
+    - int intelligence
+    * Wizard(String name)
+    + int getIntelligence()
+    + void setIntelligence(int intelligence)
+    + Wizard clone()
 }
 
 class Healer extends GameCharacter {
-    int wisdom
+    - int wisdom
+    * Healer(String name) 
+    + int getWisdom()
+    + void setWisdom(int wisdom) 
+    + Healer clone()
+
 }
 
-class Team {
-    String name
+class Team implements Prototype {
+    - String name
+    - Collection<GameCharacter> players
+
+    * Team(String name) 
+    + String getName()
+    + Collection<GameCharacter> getPlayers()
+    + void addPlayer(GameCharacter player)
+    + void removePlayer(GameCharacter player)
+    + void removePlayer(Sring name)
+    + GameCharacter getPlayer(String name)
+    + boolean containsPlayer(String name)
+    + boolean containsPlayer(GameCharacter player)
+    + int size()
+    + Team clone()
 }
 
 class GameConfiguration {
-    int difficulty
-    int maxTeam
+    - GameConfiguration instance
+    - int difficulty
+    - int maxTeam
+    + GameConfiguration getInstance()
+    + int getDifficulty()
+    + int getMaxTeam()
 }
 
 interface CharacterCreator {
-    String name
+    - String name
 }
 
-class HealerCreator implements CharacterCreator {}
-class WizardCreator implements CharacterCreator {}
-class WarriorCreator implements CharacterCreator {}
+class HealerCreator implements CharacterCreator {
+    + Healer createCharacter(String name)
+}
+class WizardCreator implements CharacterCreator {
+    + Wizard createCharacter(String name)
+}
+class WarriorCreator implements CharacterCreator {
+    + Warrior createCharacter(String name)
+}
 
 
 Team "1" *-- "1..*" GameCharacter

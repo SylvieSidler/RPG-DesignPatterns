@@ -18,5 +18,13 @@ public class Warrior extends GameCharacter {
         this.strength = strength;
     }
     
-    
+    public Warrior clone() {
+        WarriorCreator warCreator = new WarriorCreator() ;
+        Warrior newWarrior = warCreator.createCharacter(getName());
+        newWarrior.setHealth(this.getHealth());
+        newWarrior.setExperiencePoints(this.getExperiencePoints());
+        newWarrior.setLevel(this.getLevel());
+        newWarrior.setStrength(this.strength);
+        return newWarrior ;
+    }
 }

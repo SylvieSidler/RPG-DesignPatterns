@@ -20,5 +20,13 @@ public class Wizard extends GameCharacter {
         this.intelligence = intelligence;
     }
     
+    public Wizard clone() {
+        WizardCreator wizCreator = new WizardCreator() ;
+        Wizard newWizard = wizCreator.createCharacter(getName());
+        newWizard.setHealth(this.getHealth());
+        newWizard.setExperiencePoints(this.getExperiencePoints());
+        newWizard.setLevel(this.getLevel());
+        return newWizard ;
+    }
     
 }

@@ -2,7 +2,7 @@ package eu.telecomnancy.rpg;
 
 
 
-public abstract class GameCharacter {
+public abstract class GameCharacter implements Prototype {
 
     private final String name;
     private int health;
@@ -33,8 +33,8 @@ public abstract class GameCharacter {
         return experiencePoints;
     }
 
-    public void setExperiencePoints(int experiencePoints) {
-        this.experiencePoints = experiencePoints;
+    public void setExperiencePoints(int xp) {
+        this.experiencePoints = xp;
     }
 
     public int getLevel() {
@@ -48,5 +48,9 @@ public abstract class GameCharacter {
     public String toString() {
         return name + " (Level " + level + ") with " + health + " HP and " + experiencePoints + " XP";
     }
-    
+
+    public GameCharacter clone() {
+        return this.clone();
+    }
+
 }

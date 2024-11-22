@@ -2,9 +2,7 @@ package eu.telecomnancy.rpg;
 
 public interface CharacterCreator {
 
-    final public String name = "" ;
-
-    public abstract GameCharacter createCharacter() ;
+    public abstract GameCharacter createCharacter(String name) ;
 
 }
 

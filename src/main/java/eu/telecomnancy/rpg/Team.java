@@ -5,10 +5,9 @@ import java.util.Collection;
 
 
 
-public class Team {
+public class Team implements Prototype {
 
     private final String name;
-
     private Collection<GameCharacter> players;
 
     public Team(String name) {
@@ -64,5 +63,13 @@ public class Team {
 
     public int size() {
         return players.size();
+    }
+
+    public Team clone() {
+        Team newTeam = new Team(this.name) ;
+        for (GameCharacter plyaer : players) {
+            newTeam.addPlayer(plyaer.clone());
+        }
+        return newTeam;
     }
 }
