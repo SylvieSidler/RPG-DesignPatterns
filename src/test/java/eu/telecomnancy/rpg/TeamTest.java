@@ -53,4 +53,26 @@ class TeamTest {
         assertEquals(false, team.containsPlayer(character));
     }
 
+    void testCloneTeam() {
+    WarriorCreator warriorFactory = new WarriorCreator();
+    WizardCreator wizardFactory = new WizardCreator();
+    HealerCreator healerFactory = new HealerCreator();
+
+    // Création persos via factories
+    Warrior warrior = warriorFactory.createCharacter("ducky");
+    Wizard wizard = wizardFactory.createCharacter("martinpecheur");
+    Healer healer = healerFactory.createCharacter("craw");
+    Team T = new Team("superéquipe");
+    T.addPlayer(healer); 
+    T.addPlayer(warrior);
+    T.addPlayer(wizard);
+
+    // cloner team via prototypes
+    Team newTeam = T.clone();
+    
+    System.out.println("------ mandaloriens ");
+    System.out.println(T);
+    System.out.println("------ 501st");
+    System.out.println(newTeam);
+    }
 }
