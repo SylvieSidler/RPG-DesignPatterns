@@ -12,7 +12,7 @@ public class Team implements Prototype {
 
     public Team(String name) {
         this.name = name;
-        players=new ArrayList<GameCharacter>();
+        players = new ArrayList<GameCharacter>();
     }
 
     public String getName() {
@@ -23,7 +23,11 @@ public class Team implements Prototype {
         return players;
     }
     public void addPlayer(GameCharacter player) {
-        players.add(player);
+        if (players.size() < GameConfiguration.getInstance().getMaxTeam()) {
+            players.add(player);
+        } else {
+            throw new IllegalStateException("Team is full");
+        }
     }
 
     public void removePlayer(GameCharacter player) {
