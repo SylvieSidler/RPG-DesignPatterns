@@ -5,12 +5,23 @@ public class GameConfiguration {
     static GameConfiguration instance ;
     private int difficulty = 0 ;
     private int maxTeam = 2 ;
+
+    // Constructeur privé
+    private GameConfiguration() {
+        super() ;
+    }
     
-    static public GameConfiguration getInstance() {
-        if (instance == null) {
-            instance = new GameConfiguration() ;
-        }
-    return instance ;
+    // Méthode pour récupérer l'instance unique ou la créer si elle n'existe pas
+    static final public GameConfiguration getInstance() {
+        if (GameConfiguration.instance == null) {
+            // synchronized : empêche toute instanciation multiple même par différents threads
+            synchronized(GameConfiguration.class) {
+              if (GameConfiguration.instance == null) {
+                GameConfiguration.instance = new GameConfiguration();
+              }
+            }
+         }
+        return instance ;
     }
     
     public int getDifficulty() {
