@@ -114,7 +114,7 @@ interface Visitor {
 }
 
 interface Visitable {
-    + createCharacter(name: String) : GameCharacter
+    + accept(v: Visitor) : void
 }
 
 class HealVisitor implements Visitor {
@@ -140,5 +140,6 @@ GameConfiguration <.. Team : check team size
 Team "1" *-- "1..*" GameCharacter : contains
 Team <-- TeamBuilder : creates
 CharacterCreator <.. GameCharacter : created by
+Visitor --> Visitable : visits
 
 @enduml

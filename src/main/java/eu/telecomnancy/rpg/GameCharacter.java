@@ -14,6 +14,7 @@ public abstract class GameCharacter implements Prototype, Visitable {
         this.name = name;
         this.experiencePoints = 0;
         this.level = 1;
+        this.health = 100;
     }
 
     
