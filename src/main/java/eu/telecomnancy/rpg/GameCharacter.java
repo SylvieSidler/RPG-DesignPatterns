@@ -2,7 +2,7 @@ package eu.telecomnancy.rpg;
 
 
 
-public abstract class GameCharacter implements Prototype {
+public abstract class GameCharacter implements Prototype, Visitable {
 
     private final String name;
     private int health;

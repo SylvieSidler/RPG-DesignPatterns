@@ -29,4 +29,8 @@ public class Wizard extends GameCharacter {
         return newWizard ;
     }
     
+    public void accept(Visitor visitor) {
+        visitor.visit(this);
+    }
+    
 }

@@ -1,10 +1,19 @@
 @startuml Diagramme de classe
 
+/' 
+/abstract/ 
+_static_ 
+- private
+# protected
+~ package
++ public 
+'/
+
 interface Prototype {
     + clone() : Prototype
 }
 
-abstract class GameCharacter implements Prototype {
+abstract class GameCharacter implements Prototype, Visitable {
     - name : String
     - health : int
     - experiencepoints : int
@@ -28,6 +37,7 @@ class Warrior extends GameCharacter {
     + getStrength() : int
     + setStrength(strength: int) : void
     + clone() : Warrior
+    + accept(v: Visitor) : void
 }
 
 class Wizard extends GameCharacter {
@@ -36,6 +46,7 @@ class Wizard extends GameCharacter {
     + getIntelligence() : int
     + setIntelligence(intelligence: int) : void
     + clone() : Wizard
+    + accept(v: Visitor) : void
 }
 
 class Healer extends GameCharacter {
@@ -44,6 +55,7 @@ class Healer extends GameCharacter {
     + getWisdom() : int
     + setWisdom(wisdom: int) : void
     + clone() : Healer
+    + accept(v: Visitor) : void
 }
 
 class Team implements Prototype {
@@ -63,17 +75,17 @@ class Team implements Prototype {
 }
 
 class GameConfiguration {
-    - _instance_ : GameConfiguration
+    - {static} instance : GameConfiguration
     - difficulty : int = 0
     - maxTeam : int = 5
     - GameConfiguration()
-    + _getInstance_() : GameConfiguration
+    + {static} getInstance() : GameConfiguration
     + getDifficulty() : int
     + getMaxTeam() : int
 }
 
 interface CharacterCreator {
-    + /createCharacter(name: String)/ : GameCharacter
+    + createCharacter(name: String) : GameCharacter
 }
 
 class HealerCreator implements CharacterCreator {
@@ -85,6 +97,7 @@ class WizardCreator implements CharacterCreator {
 class WarriorCreator implements CharacterCreator {
     + createCharacter(name: String) : Warrior
 }
+
 class TeamBuilder {
     - name : String
     - players : Collection<GameCharacter>
@@ -94,6 +107,33 @@ class TeamBuilder {
     + addWizard(name: String) : TeamBuilder
     + addHealer(name: String) : TeamBuilder
     + build() : Team
+}
+
+interface Visitor {
+    + visit(v: Visitable) : void
+}
+
+interface Visitable {
+    + createCharacter(name: String) : GameCharacter
+}
+
+class HealVisitor implements Visitor {
+    - {static} heal : int = 10
+    + {static} setHeal(i: int) : void
+    + visit(v: Visitable) : void
+}
+class DamageVisitor implements Visitor{
+    - {static} damage : int = 10
+    + {static} setDamage(i: int) : void
+    + visit(v: Visitable) : void
+}
+class BuffVisitor implements Visitor {
+    - {static} buff : int = 10
+    + {static} setBuff(i: int) : void
+    + visit(v: Visitable) : void
+    + buff(wa: Warrior) : void
+    + buff(wi: Wizard) : void
+    + buff(h: Healer) : void
 }
 
 GameConfiguration <.. Team : check team size 
