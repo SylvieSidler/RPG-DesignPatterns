@@ -2,9 +2,9 @@ package eu.telecomnancy.rpg;
 
 public class GameConfiguration {
 
-    static GameConfiguration instance ;
+    private static GameConfiguration instance ;
     private int difficulty = 0 ;
-    private int maxTeam = 2 ;
+    private int maxTeam = 5 ;
 
     // Constructeur privé
     private GameConfiguration() {

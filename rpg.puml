@@ -1,93 +1,104 @@
 @startuml Diagramme de classe
 
 interface Prototype {
-    + Prototype clone()
+    + clone() : Prototype
 }
 
 abstract class GameCharacter implements Prototype {
-    - String name
-    - int health
-    - int experiencepoints
-    - int level
+    - name : String
+    - health : int
+    - experiencepoints : int
+    - level : int
 
-    * GameCharacter(String name)
-    + String getName()
-    + int getHealth()
-    + void setHealth(int health)
-    + int getExperiencePoints()
-    + void setExperiencePoints(int xp)
-    + int getLevel()
-    + void setLevel(int level)
-    + String toString()
-    + GameCharacter clone()
+    + GameCharacter(name: String)
+    + getName() : String
+    + getHealth() : int
+    + setHealth(health: int) : void
+    + getExperiencePoints() : int
+    + setExperiencePoints(xp: int) : void
+    + getLevel() : int
+    + setLevel(level: int) : void
+    + toString() : String
+    + clone() : GameCharacter
 }
 
 class Warrior extends GameCharacter {
-    - int strength
-    * Warrior(String name)
-    + int getStrength()
-    + void setStrength(int strength)
-    + Warrior clone()
+    - strength : int
+    + Warrior(name: String)
+    + getStrength() : int
+    + setStrength(strength: int) : void
+    + clone() : Warrior
 }
 
 class Wizard extends GameCharacter {
-    - int intelligence
-    * Wizard(String name)
-    + int getIntelligence()
-    + void setIntelligence(int intelligence)
-    + Wizard clone()
+    - intelligence : int
+    + Wizard(name: String)
+    + getIntelligence() : int
+    + setIntelligence(intelligence: int) : void
+    + clone() : Wizard
 }
 
 class Healer extends GameCharacter {
-    - int wisdom
-    * Healer(String name) 
-    + int getWisdom()
-    + void setWisdom(int wisdom) 
-    + Healer clone()
-
+    - wisdom : int
+    + Healer(name: String) 
+    + getWisdom() : int
+    + setWisdom(wisdom: int) : void
+    + clone() : Healer
 }
 
 class Team implements Prototype {
-    - String name
-    - Collection<GameCharacter> players
-
-    * Team(String name) 
-    + String getName()
-    + Collection<GameCharacter> getPlayers()
-    + void addPlayer(GameCharacter player)
-    + void removePlayer(GameCharacter player)
-    + void removePlayer(Sring name)
-    + GameCharacter getPlayer(String name)
-    + boolean containsPlayer(String name)
-    + boolean containsPlayer(GameCharacter player)
-    + int size()
-    + Team clone()
+    - name : String
+    - players : Collection<GameCharacter> 
+    + Team(name: String) 
+    + getName() : String
+    + getPlayers() : Collection<GameCharacter>
+    + addPlayer(player: GameCharacter) : void
+    + removePlayer(player: GameCharacter) : void
+    + removePlayer(name: String) : void
+    + getPlayer(name: String) : GameCharacter
+    + containsPlayer(name: String) : boolean
+    + containsPlayer(player: GameCharacter) : boolean
+    + size() : int
+    + clone() : Team
 }
 
 class GameConfiguration {
-    - GameConfiguration instance
-    - int difficulty
-    - int maxTeam
-    + GameConfiguration getInstance()
-    + int getDifficulty()
-    + int getMaxTeam()
+    - _instance_ : GameConfiguration
+    - difficulty : int = 0
+    - maxTeam : int = 5
+    - GameConfiguration()
+    + _getInstance_() : GameConfiguration
+    + getDifficulty() : int
+    + getMaxTeam() : int
 }
 
 interface CharacterCreator {
-    - String name
+    + /createCharacter(name: String)/ : GameCharacter
 }
 
 class HealerCreator implements CharacterCreator {
-    + Healer createCharacter(String name)
+    + createCharacter(name: String) : Healer
 }
 class WizardCreator implements CharacterCreator {
-    + Wizard createCharacter(String name)
+    + createCharacter(name: String) : Wizard
 }
 class WarriorCreator implements CharacterCreator {
-    + Warrior createCharacter(String name)
+    + createCharacter(name: String) : Warrior
+}
+class TeamBuilder {
+    - name : String
+    - players : Collection<GameCharacter>
+    + TeamBuilder(name: String)
+    + addPlayer(player: GameCharacter) : TeamBuilder
+    + addWarrior(name: String) : TeamBuilder
+    + addWizard(name: String) : TeamBuilder
+    + addHealer(name: String) : TeamBuilder
+    + build() : Team
 }
 
-
-Team "1" *-- "1..*" GameCharacter
+GameConfiguration <.. Team : check team size 
+Team "1" *-- "1..*" GameCharacter : contains
+Team <-- TeamBuilder : creates
+CharacterCreator <.. GameCharacter : created by
 
 @enduml
