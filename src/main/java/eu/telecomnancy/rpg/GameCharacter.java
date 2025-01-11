@@ -62,8 +62,5 @@ public abstract class GameCharacter implements Prototype, Visitable {
         return this.strategy;
     }
 
-    public void attack(GameCharacter target) {
-        strategy.executeDamage(this, target);
-    }
 
 }

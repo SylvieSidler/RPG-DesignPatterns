@@ -7,105 +7,114 @@ public class StrategyTest {
 
     @Test
     public void testAggressiveStrategy() {
-        GameCharacter attacker = new Warrior("Warrior");
+
+        Warrior attacker = new Warrior("Warrior"); 
         attacker.setStrategy(new AggressiveStrategy());
-        GameCharacter target = new Wizard("Wizard");
+
+        Wizard target = new Wizard("Wizard");
         target.setStrategy(new NeutralStrategy());
 
         int initialTargetHealth = target.getHealth();
+        int supposedDamage = attacker.getStrength() * 2;
         attacker.attack(target);
-
-        assertEquals(initialTargetHealth - 20, target.getHealth(), "Aggressive strategy should double the base damage.");
+        assertEquals(initialTargetHealth - supposedDamage, target.getHealth(), "Aggressive strategy should double the base damage.");
     }
 
     @Test
     public void testDefensiveStrategy() {
 
-        GameCharacter attacker = new Warrior("Warrior");
+        Warrior attacker = new Warrior("Warrior");
         attacker.setStrategy(new DefensiveStrategy());
-        GameCharacter target = new Wizard("Wizard");
+        Wizard target = new Wizard("Wizard");
         target.setStrategy(new NeutralStrategy());
 
         int initialTargetHealth = target.getHealth();
+        int supposedDamage = attacker.getStrength() / 2;
         attacker.attack(target);
-
-        assertEquals(initialTargetHealth - 5, target.getHealth(), "Defensive strategy should halve the base damage.");
+        assertEquals(initialTargetHealth - supposedDamage, target.getHealth(), "Defensive strategy should halve the base damage.");
     }
 
     @Test
     public void testNeutralStrategy() {
 
-        GameCharacter attacker = new Warrior("Warrior");
+        Warrior attacker = new Warrior("Warrior");
         attacker.setStrategy(new NeutralStrategy());
-        GameCharacter target = new Wizard("Wizard");
+        Wizard target = new Wizard("Wizard");
         target.setStrategy(new NeutralStrategy());
 
         int initialTargetHealth = target.getHealth();
         attacker.attack(target);
+        int supposedDamage = attacker.getStrength();
 
-        assertEquals(initialTargetHealth - 10, target.getHealth(), "Neutral strategy should deal base damage.");
+        assertEquals(initialTargetHealth - supposedDamage, target.getHealth(), "Neutral strategy should deal base damage.");
     }
 
     @Test
     public void testTargetWithAggressiveStrategy() {
 
-        GameCharacter attacker = new Warrior("Warrior");
+        Warrior attacker = new Warrior("Warrior");
         attacker.setStrategy(new NeutralStrategy());
-        GameCharacter target = new Wizard("Wizard");
+        Wizard target = new Wizard("Wizard");
         target.setStrategy(new AggressiveStrategy());
 
         int initialTargetHealth = target.getHealth();
         attacker.attack(target);
+        int supposedDamage = attacker.getStrength() * 2; 
 
-        assertEquals(initialTargetHealth - 20, target.getHealth(), "Aggressive strategy should cause double damage received.");
+        assertEquals(initialTargetHealth - supposedDamage, target.getHealth(), "Aggressive strategy should cause double damage received.");
     }
 
     @Test
     public void testTargetWithDefensiveStrategy() {
 
-        GameCharacter attacker = new Warrior("Warrior");
+        Warrior attacker = new Warrior("Warrior");
         attacker.setStrategy(new NeutralStrategy());
-        GameCharacter target = new Wizard("Wizard");
+        Wizard target = new Wizard("Wizard");
         target.setStrategy(new DefensiveStrategy());
 
         int initialTargetHealth = target.getHealth();
         attacker.attack(target);
+        int supposedDamage = attacker.getStrength() / 2;
 
-        assertEquals(initialTargetHealth - 5, target.getHealth(), "Defensive strategy should halve the damage received.");
+        assertEquals(initialTargetHealth - supposedDamage, target.getHealth(), "Defensive strategy should halve the damage received.");
     }
 
     @Test
     public void testChangingStrategy() {
 
-        GameCharacter attacker = new Warrior("Warrior");
+        Warrior attacker = new Warrior("Warrior");
         attacker.setStrategy(new NeutralStrategy());
-        GameCharacter target = new Wizard("Wizard");
+        Wizard target = new Wizard("Wizard");
         target.setStrategy(new DefensiveStrategy());
 
         int initialTargetHealth = target.getHealth();
+        int supposedDamage = attacker.getStrength() / 2;
         attacker.attack(target);
 
-        assertEquals(initialTargetHealth - 5, target.getHealth(), "Defensive strategy should halve the damage received.");
+        assertEquals(initialTargetHealth - supposedDamage, target.getHealth(), "Defensive strategy should halve the damage received.");
         
         attacker.setStrategy(new NeutralStrategy());
         target.setStrategy(new AggressiveStrategy());
         initialTargetHealth = target.getHealth();
+        supposedDamage = attacker.getStrength() * 2; // TODO
         attacker.attack(target);
 
-        assertEquals(initialTargetHealth - 20, target.getHealth(), "Aggressive strategy should halve the damage received.");
+        assertEquals(initialTargetHealth - supposedDamage, target.getHealth(), "Aggressive strategy should halve the damage received.");
 
         attacker.setStrategy(new AggressiveStrategy());
         target.setStrategy(new AggressiveStrategy());
         initialTargetHealth = target.getHealth();
         attacker.attack(target);
+        supposedDamage = attacker.getStrength() * 2 * 2; // TODO
 
-        assertEquals(initialTargetHealth - 40, target.getHealth(), "Aggressive strategy should halve the damage received.");
+        assertEquals(initialTargetHealth - supposedDamage, target.getHealth(), "Aggressive strategy should halve the damage received.");
 
         attacker.setStrategy(new DefensiveStrategy());
         target.setStrategy(new AggressiveStrategy());
         initialTargetHealth = target.getHealth();
         attacker.attack(target);
+        supposedDamage = attacker.getStrength() / 2 * 2; // TODO
 
-        assertEquals(initialTargetHealth - 10, target.getHealth(), "Aggressive strategy should halve the damage received.");
+        assertEquals(initialTargetHealth - supposedDamage, target.getHealth(), "Aggressive strategy should halve the damage received.");
     }
 }

@@ -32,4 +32,9 @@ public class Healer extends GameCharacter {
         visitor.visit(this);
     }
 
+    public void attack(GameCharacter target) {
+        DamageVisitor visitor = new DamageVisitor(this, wisdom);
+        target.accept(visitor);  // target accepte le visiteur de dégats
+    }
+
 }

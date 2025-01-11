@@ -32,4 +32,9 @@ public class Warrior extends GameCharacter {
         visitor.visit(this);
     }
     
+    public void attack(GameCharacter target) {
+        DamageVisitor visitor = new DamageVisitor(this, strength);
+        target.accept(visitor);  // target accepte le visiteur de dégats
+    }
+
 }

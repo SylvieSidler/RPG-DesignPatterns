@@ -12,6 +12,9 @@ _static_
 interface Prototype {
     + clone() : Prototype
 }
+interface Visitable {
+    + accept(v: Visitor) : void
+}
 
 abstract class GameCharacter implements Prototype, Visitable {
     - name : String
@@ -113,19 +116,18 @@ interface Visitor {
     + visit(v: Visitable) : void
 }
 
-interface Visitable {
-    + accept(v: Visitor) : void
-}
-
 class HealVisitor implements Visitor {
     - {static} heal : int = 10
     + {static} setHeal(i: int) : void
     + visit(v: Visitable) : void
 }
 class DamageVisitor implements Visitor{
-    - {static} damage : int = 10
-    + {static} setDamage(i: int) : void
+    - damage : int = -1 
+    - damageDealer : GameCharacter = null
+    + DamageVisitor(attacker: GameCharacter, degats: int) 
+    + DamageVisitor()
     + visit(v: Visitable) : void
+    - applyDamage(target: GameCharacter) : void
 }
 class BuffVisitor implements Visitor {
     - {static} buff : int = 10
@@ -135,6 +137,15 @@ class BuffVisitor implements Visitor {
     + buff(wi: Wizard) : void
     + buff(h: Healer) : void
 }
+
+interface Strategy {
+    + calculateDamageReceived(baseDamage: int) : int
+    + calculateDamageDealt(baseDamage: int) : int
+}
+
+class AggressiveStrategy implements Strategy 
+class DefensiveStrategy implements Strategy 
+class NeutralStrategy implements Strategy 
 
 GameConfiguration <.. Team : check team size 
 Team "1" *-- "1..*" GameCharacter : contains
