@@ -8,6 +8,7 @@ public abstract class GameCharacter implements Prototype, Visitable {
     private int health;
     private int experiencePoints;
     private int level;
+    private Strategy strategy;    
 
 
     public GameCharacter(String name) {
@@ -52,6 +53,17 @@ public abstract class GameCharacter implements Prototype, Visitable {
 
     public GameCharacter clone() {
         return this.clone();
+    }
+
+    public void setStrategy(Strategy s) {
+        this.strategy = s;
+    }
+    public Strategy getStrategy() {
+        return this.strategy;
+    }
+
+    public void attack(GameCharacter target) {
+        strategy.executeDamage(this, target);
     }
 
 }
