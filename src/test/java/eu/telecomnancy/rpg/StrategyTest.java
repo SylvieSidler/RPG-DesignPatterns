@@ -96,7 +96,7 @@ public class StrategyTest {
         attacker.setStrategy(new NeutralStrategy());
         target.setStrategy(new AggressiveStrategy());
         initialTargetHealth = target.getHealth();
-        supposedDamage = attacker.getStrength() * 2; // TODO
+        supposedDamage = attacker.getStrength() * 2; 
         attacker.attack(target);
 
         assertEquals(initialTargetHealth - supposedDamage, target.getHealth(), "Aggressive strategy should halve the damage received.");
@@ -105,7 +105,7 @@ public class StrategyTest {
         target.setStrategy(new AggressiveStrategy());
         initialTargetHealth = target.getHealth();
         attacker.attack(target);
-        supposedDamage = attacker.getStrength() * 2 * 2; // TODO
+        supposedDamage = attacker.getStrength() * 2 * 2; 
 
         assertEquals(initialTargetHealth - supposedDamage, target.getHealth(), "Aggressive strategy should halve the damage received.");
 
@@ -113,7 +113,7 @@ public class StrategyTest {
         target.setStrategy(new AggressiveStrategy());
         initialTargetHealth = target.getHealth();
         attacker.attack(target);
-        supposedDamage = attacker.getStrength() / 2 * 2; // TODO
+        supposedDamage = attacker.getStrength() / 2 * 2; 
 
         assertEquals(initialTargetHealth - supposedDamage, target.getHealth(), "Aggressive strategy should halve the damage received.");
     }
