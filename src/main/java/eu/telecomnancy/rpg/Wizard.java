@@ -34,8 +34,8 @@ public class Wizard extends GameCharacter {
     }
 
     public void attack(GameCharacter target) {
-         DamageVisitor visitor = new DamageVisitor(this, intelligence);
-         target.accept(visitor);  // target accepte le visiteur de dégats
+        DamageVisitor visitor = new DamageVisitor(this, intelligence);
+        target.accept(visitor);  // target accepte le visiteur de dégats
     }
     
 }

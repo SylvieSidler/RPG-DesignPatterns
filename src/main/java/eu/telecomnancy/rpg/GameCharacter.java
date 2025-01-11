@@ -1,6 +1,6 @@
 package eu.telecomnancy.rpg;
 
-
+import java.util.ArrayList;
 
 public abstract class GameCharacter implements Prototype, Visitable {
 
@@ -9,6 +9,7 @@ public abstract class GameCharacter implements Prototype, Visitable {
     private int experiencePoints;
     private int level;
     private Strategy strategy;    
+    private ArrayList<Observer> observers = new ArrayList<Observer>();
 
 
     public GameCharacter(String name) {
@@ -29,6 +30,7 @@ public abstract class GameCharacter implements Prototype, Visitable {
 
     public void setHealth(int health) {
         this.health = health;
+        this.notifyObservers();
     }
 
     public int getExperiencePoints() {
@@ -45,6 +47,7 @@ public abstract class GameCharacter implements Prototype, Visitable {
 
     public void setLevel(int level) {
         this.level = level;
+        this.notifyObservers();
     }
 
     public String toString() {
@@ -62,5 +65,23 @@ public abstract class GameCharacter implements Prototype, Visitable {
         return this.strategy;
     }
 
+    public ArrayList<Observer> getObservers(){
+        return observers;
+    }
+    public void addObserver(Observer o){
+        if(!this.observers.contains(o)) {
+            this.observers.add(o);
+        }
+    }
+    public void removeObserver(Observer o){
+        if(this.observers.contains(o)) {
+            this.observers.remove(o);
+        }
+    }
+    public void notifyObservers() {
+        for (Observer o : observers){
+            o.update();
+        }
+    }
 
 }
