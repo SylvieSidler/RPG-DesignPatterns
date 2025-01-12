@@ -10,6 +10,7 @@ public abstract class GameCharacter implements Prototype, Visitable {
     private int level;
     private Strategy strategy ;
     private ArrayList<Observer> observers = new ArrayList<Observer>();
+    private State state;
 
 
     public GameCharacter(String name) {
@@ -18,6 +19,7 @@ public abstract class GameCharacter implements Prototype, Visitable {
         this.level = 1;
         this.health = 100;
         this.strategy = new NeutralStrategy();    
+        this.state = new NormalState(); 
     }
 
     
@@ -86,6 +88,17 @@ public abstract class GameCharacter implements Prototype, Visitable {
     }
     
     public void attack(GameCharacter target) {
+        state.onAttack(this, target);
         System.out.println(this.getName() + " attacks " + target.getName());
+    }
+    
+    public void request(){
+
+    }
+    public void setState(State state) {
+        this.state = state;
+    }
+    public State getState() {
+        return state;
     }
 }

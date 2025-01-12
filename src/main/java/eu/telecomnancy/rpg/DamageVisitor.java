@@ -35,7 +35,9 @@ public class DamageVisitor implements Visitor {
                 int actualDamage = getDamage(target);
                 target.setHealth(target.getHealth() - actualDamage); // applique les dégats
             }
+            target.getState().onUpdate();
         }
+        
     }
 
     private int getDamage(GameCharacter target) {

@@ -1,7 +1,8 @@
 package eu.telecomnancy.rpg;
 
-public class Main {
+import java.util.ArrayList;
 
+public class Main {
     public static void main(String[] args) {
         // Création de la facade du jeu
         GameFacade gameFacade = new GameFacade();
@@ -60,7 +61,8 @@ public class Main {
 
         // Soigner Team B
         invoker.executeCommand(new HealCommand(gameFacade, teamB));
-        invoker.executeCommand(new InvincibleCommand(gameFacade, ));
+        ArrayList<GameCharacter> teamBPlayers = (ArrayList<GameCharacter>) teamB.getPlayers();
+        invoker.executeCommand(new InvincibleCommand(gameFacade, teamBPlayers.get(0)));
 
         // Annuler la dernière commande (si applicable)
         invoker.undoLastCommand();

@@ -1,5 +1,7 @@
 package eu.telecomnancy.rpg;
 
+import java.util.ArrayList;
+
 public class BuffCommand implements Command {
     private GameFacade gameFacade;
     private Team team;
