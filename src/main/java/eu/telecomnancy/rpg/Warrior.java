@@ -33,6 +33,7 @@ public class Warrior extends GameCharacter {
         visitor.visit(this);
     }
     
+    @Override
     public void attack(GameCharacter target) {
         DamageVisitor visitor = new DamageVisitor(this, strength);
         target.accept(visitor);  // target accepte le visiteur de dégats

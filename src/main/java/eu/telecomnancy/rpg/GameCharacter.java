@@ -84,5 +84,8 @@ public abstract class GameCharacter implements Prototype, Visitable {
             o.update();
         }
     }
-
+    
+    public void attack(GameCharacter target) {
+        System.out.println(this.getName() + " attacks " + target.getName());
+    }
 }
