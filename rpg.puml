@@ -21,6 +21,9 @@ abstract class GameCharacter implements Prototype, Visitable {
     - health : int
     - experiencepoints : int
     - level : int
+    - strategy : Strategy
+    - observers : ArrayList<Observer>
+    - state : State
 
     + GameCharacter(name: String)
     + getName() : String
@@ -32,6 +35,7 @@ abstract class GameCharacter implements Prototype, Visitable {
     + setLevel(level: int) : void
     + toString() : String
     + clone() : GameCharacter
+    ...
 }
 
 class Warrior extends GameCharacter {
@@ -139,18 +143,81 @@ class BuffVisitor implements Visitor {
 }
 
 interface Strategy {
-    + calculateDamageReceived(baseDamage: int) : int
-    + calculateDamageDealt(baseDamage: int) : int
+    +int calculateDamageReceived(int baseDamage)
+    +int calculateDamageDealt(int baseDamage)
 }
+
+interface State {
+    +onEnterState()
+    +onUpdate()
+    +onTryToMove()
+    +onAttack(GameCharacter target)
+}
+
+interface Observer {
+    +update()
+}
+
+interface Command {
+    +execute()
+    +undo()
+}
+
+class NormalState implements State
+class WoundedState implements State
+class ScaredState implements State
+class DeadState implements State
 
 class AggressiveStrategy implements Strategy 
 class DefensiveStrategy implements Strategy 
 class NeutralStrategy implements Strategy 
+
+class AttackCommand implements Command {
+    - GameCharacter attacker
+    - GameCharacter target
+    + execute()
+    + undo()
+}
+
+class HealCommand implements Command {
+    - GameCharacter target
+    + execute()
+    + undo()
+}
+
+class BuffCommand implements Command {
+    - GameCharacter target
+    + execute()
+    + undo()
+}
+
+class GameInvoker {
+    - List<Command> commandQueue
+    + executeCommand(Command cmd)
+    + undoLastCommand()
+}
+
 
 GameConfiguration <.. Team : check team size 
 Team "1" *-- "1..*" GameCharacter : contains
 Team <-- TeamBuilder : creates
 CharacterCreator <.. GameCharacter : created by
 Visitor --> Visitable : visits
+Strategy "1" -- "1" GameCharacter
+State "1" -- "1" GameCharacter
+
+GameInvoker "1" *-- "*" Command
+
+Observer <|.. LevelUpObserver
+Observer <|.. DeathObserver
+
+GameFacade "1" *-- "*" Team
+GameFacade "1" *-- "1..*" GameCharacter
+GameFacade "1" *-- "*" CharacterDecorator
+
+GameCharacter "1" o-- "*" Observer
+GameCharacter "1" *-- "1" Strategy
+GameCharacter "1" *-- "1" State
+GameCharacter <|-- CharacterDecorator
 
 @enduml
