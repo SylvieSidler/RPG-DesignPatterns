@@ -26,6 +26,7 @@ public class Wizard extends GameCharacter {
         newWizard.setHealth(this.getHealth());
         newWizard.setExperiencePoints(this.getExperiencePoints());
         newWizard.setLevel(this.getLevel());
+        newWizard.setIntelligence(this.getIntelligence());
         return newWizard ;
     }
         

@@ -25,6 +25,7 @@ public class Healer extends GameCharacter {
         Heal.setHealth(this.getHealth());
         Heal.setExperiencePoints(this.getExperiencePoints());
         Heal.setLevel(this.getLevel());
+        Heal.setWisdom(this.getWisdom());
         return Heal ;
     }
     

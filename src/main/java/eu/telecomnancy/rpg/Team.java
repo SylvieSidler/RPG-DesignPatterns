@@ -69,6 +69,14 @@ public class Team implements Prototype {
         return players.size();
     }
 
+    public String toString() {
+        String str = "Team " + name + " with " + players.size() + " players";
+        for (GameCharacter player : players) {
+            str += "\n- " + player;
+        }
+        return str;
+    }
+
     public Team clone() {
         Team newTeam = new Team(this.name) ;
         for (GameCharacter plyaer : players) {
