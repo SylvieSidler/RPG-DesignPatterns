@@ -8,7 +8,7 @@ public abstract class GameCharacter implements Prototype, Visitable {
     private int health;
     private int experiencePoints;
     private int level;
-    private Strategy strategy;    
+    private Strategy strategy ;
     private ArrayList<Observer> observers = new ArrayList<Observer>();
 
 
@@ -17,6 +17,7 @@ public abstract class GameCharacter implements Prototype, Visitable {
         this.experiencePoints = 0;
         this.level = 1;
         this.health = 100;
+        this.strategy = new NeutralStrategy();    
     }
 
     

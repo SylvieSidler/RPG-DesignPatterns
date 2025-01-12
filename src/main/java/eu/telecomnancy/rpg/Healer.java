@@ -27,7 +27,8 @@ public class Healer extends GameCharacter {
         Heal.setLevel(this.getLevel());
         return Heal ;
     }
-
+    
+    @Override
     public void accept(Visitor visitor) {
         visitor.visit(this);
     }

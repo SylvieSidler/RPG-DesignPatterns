@@ -28,7 +28,8 @@ public class Wizard extends GameCharacter {
         newWizard.setLevel(this.getLevel());
         return newWizard ;
     }
-    
+        
+    @Override
     public void accept(Visitor visitor) {
         visitor.visit(this);
     }

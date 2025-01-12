@@ -27,7 +27,8 @@ public class Warrior extends GameCharacter {
         newWarrior.setStrength(this.strength);
         return newWarrior ;
     }
-
+    
+    @Override
     public void accept(Visitor visitor) {
         visitor.visit(this);
     }
