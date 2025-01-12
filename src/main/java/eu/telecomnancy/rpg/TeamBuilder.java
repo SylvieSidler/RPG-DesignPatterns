@@ -14,41 +14,66 @@ public class TeamBuilder {
 
     public TeamBuilder addPlayer(GameCharacter player) {
         if (players.size() < GameConfiguration.getInstance().getMaxTeam()) {
-            players.add(player);
+            if (containsPlayer(name)) {
+                throw new IllegalStateException("Player already in team");
+            } else {
+                players.add(player);
+            }
         } else {
             throw new IllegalStateException("Team is full");
         }
         return this;
     }
-    public TeamBuilder addWarrior(String name) {
+
+    public void addWarrior(String name) {
         WarriorCreator playerC = new WarriorCreator();
         Warrior player = playerC.createCharacter(name);
         if (players.size() < GameConfiguration.getInstance().getMaxTeam()) {
-            players.add(player);
+            if (containsPlayer(name)) {
+                throw new IllegalStateException("Player already in team");
+            } else {
+                players.add(player);
+            }
         } else {
             throw new IllegalStateException("Team is full");
         }
-        return this;
     }
-    public TeamBuilder addWizard(String name) {
+
+    public void addWizard(String name) {
         WizardCreator playerC = new WizardCreator();
         Wizard player = playerC.createCharacter(name);
         if (players.size() < GameConfiguration.getInstance().getMaxTeam()) {
-            players.add(player);
+            if (containsPlayer(name)) {
+                throw new IllegalStateException("Player already in team");
+            } else {
+                players.add(player);
+            }
         } else {
             throw new IllegalStateException("Team is full");
         }
-        return this;
     }
-    public TeamBuilder addHealer(String name) {
+
+    public void addHealer(String name) {
         HealerCreator playerC = new HealerCreator();
         Healer player = playerC.createCharacter(name);
         if (players.size() < GameConfiguration.getInstance().getMaxTeam()) {
-            players.add(player);
+            if (containsPlayer(name)) {
+                throw new IllegalStateException("Player already in team");
+            } else {
+                players.add(player);
+            }
         } else {
             throw new IllegalStateException("Team is full");
         }
-        return this;
+    }
+
+    public boolean containsPlayer(String name) {
+        for (GameCharacter player : players) {
+            if (player.getName().equals(name)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // Build and return the final Team object
