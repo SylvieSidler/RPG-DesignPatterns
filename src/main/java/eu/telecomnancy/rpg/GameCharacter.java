@@ -19,7 +19,7 @@ public abstract class GameCharacter implements Prototype, Visitable {
         this.level = 1;
         this.health = 100;
         this.strategy = new NeutralStrategy();    
-        this.state = new NormalState(); 
+        this.state = new NormalState(this); 
     }
 
     
@@ -88,7 +88,7 @@ public abstract class GameCharacter implements Prototype, Visitable {
     }
     
     public void attack(GameCharacter target) {
-        state.onAttack(this, target);
+        state.onAttack(target);
         System.out.println(this.getName() + " attacks " + target.getName());
     }
     

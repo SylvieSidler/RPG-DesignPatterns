@@ -11,7 +11,6 @@ public class HealVisitor implements Visitor {
         if (v instanceof GameCharacter) {
             GameCharacter gc = (GameCharacter) v;
             gc.setHealth(gc.getHealth() + heal);
-            gc.setState(new NormalState());
         }
     }
 
