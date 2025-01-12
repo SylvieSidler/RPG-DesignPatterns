@@ -119,11 +119,11 @@ class GameFacadeTest {
 
     @Test
     void addDecorator() {
-        GameCharacter invincibleWarrior2 = gameFacade.InvincibleCharacter(mockCharacterA);
+        GameCharacter invincibleWarrior2 = gameFacade.invincibleCharacter(mockCharacterA);
         invincibleWarrior2.setHealth(-1);
         assertEquals(10, invincibleWarrior2.getHealth());
 
-        GameCharacter warriorArmored = gameFacade.ArmoredCharacter(mockCharacterB, 8);
+        GameCharacter warriorArmored = gameFacade.armoredCharacter(mockCharacterB, 8);
         int previousHealthW = warriorArmored.getHealth(); // 100 HP par défaut
         int supposedDamage = 10-8; // 10 dégats par defaut -8 d'armure
         Visitor damage = new DamageVisitor();

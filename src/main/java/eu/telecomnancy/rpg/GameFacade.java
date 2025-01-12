@@ -24,7 +24,7 @@ public class GameFacade {
             System.out.println("Team " + attacker.getName() + " attacks " + defender.getName() + "!");
             for (GameCharacter characterAttacking : attacker.getPlayers()) {
                 for (GameCharacter characterDefending : defender.getPlayers()) {
-                    characterAttacking.attack(characterDefending);
+                    characterAttacking.attack(characterDefending); 
                 }
             }
         } else {
@@ -52,7 +52,7 @@ public class GameFacade {
         }
     }
 
-    public GameCharacter InvincibleCharacter(GameCharacter character) {
+    public GameCharacter invincibleCharacter(GameCharacter character) {
         GameCharacter invincibleCharacter = new InvincibleDecorator(character);
         for (Team team : teams) {
             if (team.containsPlayer(character.getName())) {
@@ -64,7 +64,7 @@ public class GameFacade {
         return invincibleCharacter;
     }
 
-    public GameCharacter ArmoredCharacter(GameCharacter character, int damageReduction) {
+    public GameCharacter armoredCharacter(GameCharacter character, int damageReduction) {
         GameCharacter armored = new ArmoredDecorator(character, damageReduction);
         for (Team team : teams) {
             if (team.containsPlayer(character.getName())) {
