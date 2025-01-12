@@ -63,7 +63,7 @@ Avec une stratégie aggressive, les dégats infligés et reçus sont mlultiplié
 Cela permet de s'adaptable aux besoins du joueur et de modifier les comportements des personnages sans les changer eux-mêmes directement.
 #### Observer (Behavioral)
 Les personnages notifient des observateurs pour vérifier si il ont été affectés par un événement comme un Level Up ou une Mort.
- ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
 Gérer des interactions complexes basées sur des événements de jeu.
 Découple les composants pour une réactivité à des événements sans dépendances directes.
 
@@ -74,6 +74,11 @@ Il s'agit d'une extension de la classe GameCharacter.
 
 ## Partie 4 - Gestion des actions du jeu avec le pattern Comman
 #### Facade (Structural)
+Le pattern Facade est utilisé pour fournir une interface simplifiée pour gérer les interactions complexes du jeu. Une classe GameFacade encapsule des opérations telles que l'ajout ou la suppression d'équipes, la gestion des attaques (1v1), et l'application de buffs ou de soins aux équipes.
+
+Il permet de masquer la complexité sous-jacente et simplifie l'interaction avec les différents composants du jeu.
+
+Ainsi que de réduire le couplage entre les composants en fournissant une interface unifiée et intuitive.
 
 #### Command (Behavioral)
 Les actions des personnages sont encapsulées dans des commandes avec une interface Command. Chaque commande implémente `execute()` et `undo()`.
@@ -81,17 +86,19 @@ Les actions des personnages sont encapsulées dans des commandes avec une interf
 - Problème résolu : Permet de gérer des actions complexes de manière modulaire et extensible.
 
 #### Invoker
+Le GameInvoker exécute les commandes et peut conserver un historique pour permettre des annulations.
+
+Il permet l'ochestration des actions des personnages et simplifie l'exécution et le suivi des actions.
 
 #### Client 
 Le client correspond à l'interface utilisateur ou le système de contrôle qui crée des objets Command en fonction des entrées du joueur.
 Ainsi, la classe correspondante ici est la classe `Main.java` qui implémente un rapide exemple de ce qu'un client pourrait exécuter par l'intermédiaire de l'interface utilisateur.
 
 ## Partie 5 - Exemple de Pattern State pour un RPG
-#### StateInterface (Behavioral)
+Les comportements des personnages changent en fonction de leur état (état mort, blessé, effrayé). Chaque état implémente une interface commune State.
 
-#### ConcreteState
-
-#### ContextClass
+Permet d'externaliser les logiques d'état pour une meilleure organisation et évolutivité.
+Simplifie aussi la gestion des transitions et évite des structures conditionnelles complexes.
 
 # Livrables 
 - [ ] [Rapport](./README.md)
